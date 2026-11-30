@@ -1,0 +1,23 @@
+apiVersion: metacontroller.k8s.io/v1alpha1
+kind: CompositeController
+metadata:
+  name: {{ template "cops-controller.name" . }}-siteshield
+spec:
+  generateSelector: true
+  # periodic re-sync against the Akamai SiteShield API, even if nothing changed in the cluster
+  resyncPeriodSeconds: {{ .Values.siteShield.resyncPeriodSeconds }}
+  parentResource:
+    apiVersion: coreops.conplement.cloud/v1
+    resource: copstraefiksiteshieldmiddlewares
+  childResources:
+  - apiVersion: traefik.io/v1alpha1
+    resource: middlewares
+    updateStrategy:
+      method: InPlace
+  hooks:
+    sync:
+      webhook:
+        url: http://{{ template "cops-controller.name" . }}.{{ .Release.Namespace }}/api/siteshield/sync
+        # the hook reads a secret and calls the Akamai API (request timeout 20s each, see
+        # CopsController__SiteShield__RequestTimeoutSeconds); the metacontroller default is 10s
+        timeout: 45s

@@ -1,0 +1,11 @@
+apiVersion: coreops.conplement.cloud/v1
+kind: CopsTraefikSiteShieldMiddleware
+metadata:
+  name: test-invalid-ctsm-11-depth-not-a-number
+  namespace: default
+  labels:
+    tests: cops-controller-component-tests
+spec:
+  mapId: 12345
+  ipStrategy:
+    depth: "two"

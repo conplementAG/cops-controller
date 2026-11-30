@@ -18,7 +18,9 @@ namespace ConplementAG.CopsController
                 .ConfigureAppConfiguration((hostingContext, config) => { config.AddEnvironmentVariables(); })
                 .UseSerilog((ctx, config) =>
                 {
-                    config.ReadFrom.Configuration(new ConfigurationBuilder().AddEnvironmentVariables().Build());
+                    // appsettings.json sets the default (MinimumLevel Error), environment variables such as
+                    // Serilog__MinimumLevel override it
+                    config.ReadFrom.Configuration(ctx.Configuration);
                     config.Enrich.FromLogContext();
                     config.WriteTo.Console(new JsonFormatter());
                 })

@@ -1,0 +1,10 @@
+apiVersion: coreops.conplement.cloud/v1
+kind: CopsTraefikSiteShieldMiddleware
+metadata:
+  name: test-invalid-ctsm-12-source-ranges-not-a-list
+  namespace: default
+  labels:
+    tests: cops-controller-component-tests
+spec:
+  mapId: 12345
+  additionalSourceRanges: 10.0.0.0/8

@@ -59,6 +59,11 @@ function cleanup {
         kubectl delete $namespaces --ignore-not-found
     fi
 
+    if kubectl get crd copstraefiksiteshieldmiddlewares.coreops.conplement.cloud > /dev/null 2>&1; then
+        echo "Deleting all cops traefik siteshield middlewares for cleanup..."
+        kubectl delete ctsm --all-namespaces -l tests=$UNIVERSAL_TEST_IDENTIFIED --ignore-not-found
+    fi
+
     echo "Deleting all remaining RBAC rules..."
     clusterRoles=$(kubectl get clusterroles -o name -l tests=$UNIVERSAL_TEST_IDENTIFIED)
     clusterRoleBindings=$(kubectl get clusterrolebindings -o name -l tests=$UNIVERSAL_TEST_IDENTIFIED)

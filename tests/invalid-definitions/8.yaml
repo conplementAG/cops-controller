@@ -1,0 +1,10 @@
+apiVersion: coreops.conplement.cloud/v1
+kind: CopsTraefikSiteShieldMiddleware
+metadata:
+  name: test-invalid-ctsm-8-missing-map-id
+  namespace: default
+  labels:
+    tests: cops-controller-component-tests
+spec:
+  additionalSourceRanges:
+  - 10.0.0.0/8

@@ -3,3 +3,15 @@ image:
   tag: 1.12.0 # x-release-please-version
 copsController:
   namespaceAdminRole: cluster-admin
+  # Serilog minimum level of the controller logs (Verbose, Debug, Information, Warning, Error, Fatal)
+  logLevel: Error
+siteShield:
+  # CopsTraefikSiteShieldMiddleware controller. Requires the traefik CRDs (middlewares.traefik.io), which are part of
+  # every cops cluster.
+  # How often (in seconds) every CopsTraefikSiteShieldMiddleware is re-synced with the Akamai SiteShield API when
+  # nothing changed in the cluster: once a day. Failed syncs are retried every 5 minutes until they succeed.
+  resyncPeriodSeconds: 86400
+  # Fixed name of the secret holding the Akamai EdgeGrid credentials (keys host, client_token, client_secret,
+  # access_token, or one key edgerc with an .edgerc file). It is read from the namespace of each
+  # CopsTraefikSiteShieldMiddleware; the controller is only allowed to read secrets with exactly this name.
+  credentialsSecretName: akamai-siteshield-credentials

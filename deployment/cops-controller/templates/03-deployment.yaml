@@ -20,6 +20,7 @@ spec:
         app: {{ template "cops-controller.name" . }}
         release: {{ .Release.Name }}
     spec:
+      serviceAccountName: {{ template "cops-controller.name" . }}
       containers:
         - name: {{ .Chart.Name }}
           image: "{{ .Values.image.repository }}:v{{ .Values.image.tag }}"
@@ -30,7 +31,8 @@ spec:
               protocol: TCP
           env:
           - name: Serilog__MinimumLevel
-            value: Error
+            value: {{ .Values.copsController.logLevel | quote }}
           - name: CopsController__NamespaceAdminRole
             value: {{ .Values.copsController.namespaceAdminRole }}
-           
+          - name: CopsController__SiteShield__CredentialsSecretName
+            value: {{ .Values.siteShield.credentialsSecretName | quote }}

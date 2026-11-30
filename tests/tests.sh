@@ -170,6 +170,11 @@ function test_validDefinitions {
     ensureAccessToNamespace "test-valid-ns-2-only-users"
     ensureAccessToNamespace "test-valid-ns-3-lot-of-users-and-sa"
     ensureAccessToNamespace "test-valid-ns-4-version2"
+
+    # CopsTraefikSiteShieldMiddleware definitions are only validated against the CRD schema here: syncing them needs
+    # the traefik CRDs and Akamai credentials, which must not become a test dependency (see ensureAllResourcesAreSupported)
+    kubectl get ctsm test-valid-ctsm-1-full -n default || fail "Expected the valid CopsTraefikSiteShieldMiddleware definition 5.yaml to be accepted."
+    kubectl get ctsm test-valid-ctsm-2-minimal -n default || fail "Expected the valid CopsTraefikSiteShieldMiddleware definition 6.yaml to be accepted."
 }
 
 function test_invalidDefinitions {
@@ -184,6 +189,13 @@ function test_invalidDefinitions {
     expectApplyToFail "tests/invalid-definitions/5.yaml" 
     expectApplyToFail "tests/invalid-definitions/6.yaml" 
     expectApplyToFail "tests/invalid-definitions/7.yaml" 
+
+    # CopsTraefikSiteShieldMiddleware
+    expectApplyToFail "tests/invalid-definitions/8.yaml"
+    expectApplyToFail "tests/invalid-definitions/9.yaml"
+    expectApplyToFail "tests/invalid-definitions/10.yaml"
+    expectApplyToFail "tests/invalid-definitions/11.yaml"
+    expectApplyToFail "tests/invalid-definitions/12.yaml"
 }
 
 # Tests following business cases:

@@ -1,0 +1,9 @@
+apiVersion: coreops.conplement.cloud/v1
+kind: CopsTraefikSiteShieldMiddleware
+metadata:
+  name: test-invalid-ctsm-10-map-id-zero
+  namespace: default
+  labels:
+    tests: cops-controller-component-tests
+spec:
+  mapId: 0

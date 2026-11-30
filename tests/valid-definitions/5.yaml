@@ -1,0 +1,17 @@
+apiVersion: coreops.conplement.cloud/v1
+kind: CopsTraefikSiteShieldMiddleware
+metadata:
+  name: test-valid-ctsm-1-full
+  namespace: default
+  labels:
+    tests: cops-controller-component-tests
+spec:
+  mapId: 12345
+  additionalSourceRanges:
+  - 10.0.0.0/8
+  - 192.0.2.10
+  - 2001:db8::/32
+  ipStrategy:
+    depth: 1
+    excludedIPs:
+    - 10.0.0.1
